@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install Python dependencies
+COPY Kafka-PySpark/requirements-producer.txt .
+RUN pip install --no-cache-dir -r requirements-producer.txt
+
+# Copy producer script and data
+COPY Kafka-PySpark/producer-validation-tweets.py .
+COPY Kafka-PySpark/twitter_validation.csv .
+
+# Run producer
+CMD ["python", "producer-validation-tweets.py"]
+
